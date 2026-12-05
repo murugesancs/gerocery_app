@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grocery Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #182536;
+            position: fixed;
+            padding: 20px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            margin-top: 8px;
+            border-radius: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card h2 {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Grocery Admin</h2>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+    <a href="{% url 'create_staff' %}">Create Staff</a>
+
+    <a href="/django-admin/">Manage All Data</a>
+
+    <a href="/django-admin/auth/user/">Manage Users</a>
+
+    <a href="/django-admin/accounts/userprofile/">Manage Roles</a>
+
+    <a href="/django-admin/grocery/product/">Products</a>
+
+    <a href="/django-admin/grocery/customer/">Customers</a>
+
+    <a href="/django-admin/grocery/order/">Orders</a>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+
+<div class="main">
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Welcome, {{ request.user.username }}</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <h2>{{ total_products }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <h2>{{ total_customers }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h2>{{ total_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Staff</h3>
+            <h2>{{ total_staff }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Delivery Team</h3>
+            <h2>{{ total_delivery }}</h2>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

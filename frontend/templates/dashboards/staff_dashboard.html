@@ -1,0 +1,8 @@
+<h1>Staff Dashboard</h1>
+
+<h3>Welcome {{ request.user.username }}</h3>
+
+<p>Total Products: {{ total_products }}</p>
+<p>Total Orders: {{ total_orders }}</p>
+
+<a href="{% url 'logout' %}">Logout</a>

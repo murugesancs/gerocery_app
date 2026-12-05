@@ -1,0 +1,13 @@
+<h1>Customer Dashboard</h1>
+
+<h3>Welcome {{ request.user.username }}</h3>
+
+<h2>My Grocery Account</h2>
+
+<p>Browse Products</p>
+<p>My Cart</p>
+<p>My Orders</p>
+<p>My Payments</p>
+<p>My Address</p>
+
+<a href="{% url 'logout' %}">Logout</a>
